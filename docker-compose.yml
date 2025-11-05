@@ -1,9 +1,9 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: reminder-postgres
+    container_name: a-day-postgres
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-reminder_db}
+      POSTGRES_DB: ${POSTGRES_DB:-aday_db}
       POSTGRES_USER: ${POSTGRES_USER:-jason}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
     ports:
@@ -16,15 +16,15 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - reminder-network
+      - aday-network
 
   app:
     build:
       context: .
-    image: jasonw404/my-app:latest
-    container_name: reminder-app
+    image: jasonw404/a-day:latest
+    container_name: a-day-app
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-jason}:${POSTGRES_PASSWORD:-password}@postgres:5432/${POSTGRES_DB:-reminder_db}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-jason}:${POSTGRES_PASSWORD:-password}@postgres:5432/${POSTGRES_DB:-aday_db}?schema=public
       NODE_ENV: production
     ports:
       - "3000:3000"
@@ -32,12 +32,12 @@ services:
       postgres:
         condition: service_healthy
     networks:
-      - reminder-network
+      - aday-network
     restart: unless-stopped
 
 volumes:
   postgres_data:
 
 networks:
-  reminder-network:
+  aday-network:
     driver: bridge

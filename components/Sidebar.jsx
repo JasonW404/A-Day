@@ -28,8 +28,8 @@ export default function Sidebar({ activeTab, onTabChange }) {
   return (
     <aside className="w-64 border-r border-border bg-card h-screen sticky top-0 flex flex-col">
       <div className="p-6 border-b border-border">
-        <h1 className="text-2xl font-bold tracking-tight">My App</h1>
-        <p className="text-sm text-muted-foreground mt-1">Personal Productivity</p>
+        <h1 className="text-2xl font-bold tracking-tight">A Day</h1>
+        <p className="text-sm text-muted-foreground mt-1">The pocket suite that powers up your day.</p>
       </div>
       
       <nav className="flex-1 p-4">

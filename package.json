@@ -1,5 +1,6 @@
 {
-  "name": "reminder-app",
+  "name": "a-day",
+  "description": "The pocket suite that powers up your day.",
   "version": "0.1.0",
   "private": true,
   "scripts": {
