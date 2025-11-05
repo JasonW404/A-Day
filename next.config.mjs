@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+    typedRoutes: true,
+    output: 'standalone',
+};
 
 export default nextConfig;
