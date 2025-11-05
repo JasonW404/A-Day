@@ -31,14 +31,14 @@ export default function Sidebar({ activeTab, onTabChange }) {
         <h1 className="text-2xl font-bold tracking-tight">A Day</h1>
         <p className="text-sm text-muted-foreground mt-1">The pocket suite that powers up your day.</p>
       </div>
-      
+
       <nav className="flex-1 p-4">
         <ul className="space-y-2">
           {navigationItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             const isDisabled = item.disabled;
-            
+
             return (
               <li key={item.id}>
                 <button
@@ -65,7 +65,7 @@ export default function Sidebar({ activeTab, onTabChange }) {
           })}
         </ul>
       </nav>
-      
+
       <div className="p-4 border-t border-border">
         <div className="text-xs text-muted-foreground">
           <p>Version 1.0.0</p>
