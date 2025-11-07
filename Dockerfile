@@ -50,5 +50,5 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# 启动脚本
-CMD ["sh", "-c", "npx prisma migrate deploy && node server.js"]
+# 启动脚本 - run migrations, seed, then start server
+CMD ["sh", "-c", "npx prisma migrate deploy && node prisma/seed.js && node server.js"]

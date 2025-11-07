@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     container_name: a-day-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-aday_db}
@@ -11,7 +11,11 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jason}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-jason} -d ${POSTGRES_DB:-aday_db}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
